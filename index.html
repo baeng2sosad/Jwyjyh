@@ -5883,64 +5883,7 @@ unlockedNewsIds = ["initial_1", "initial_2", "initial_3"];
     userNameInput.focus();
   }
 
-  // ================= 숨김 테스트 점프 메뉴 로직 =================
-  const debugTrigger = document.getElementById("debugTrigger");
-  const debugModal = document.getElementById("debugModal");
-  const debugCloseBtn = document.getElementById("debugCloseBtn");
-  const debugSceneList = document.getElementById("debugSceneList");
-
-  function jumpToScene(sceneKey) {
-    const targetScene = story[sceneKey];
-    if (!targetScene) return;
-
-    isPlaying = false;
-    isStoryEnded = false;
-    hasStartedYunhoStory = true;
-    hideToastBanner();
-    storyOverlay.classList.remove("show");
-    incomingCallOverlay.classList.remove("show");
-    miniAppModal.classList.remove("open");
-    nameModal.style.display = "none";
-    nameModal.classList.add("hidden");
-    debugModal.classList.remove("open");
-
-    const targetRoom = targetScene.room || (targetScene.lines?.[0]?.room) || (targetScene.roomChoices?.wooyoung ? "wooyoung" : "yunho");
-    pendingChoicesByRoom = { yunho: [], wooyoung: [], seonghwa: [] };
-    openChatRoom(targetRoom);
-
-    if (!targetScene.lines || targetScene.lines.length === 0) {
-      pendingChoicesByRoom = {
-        yunho: targetScene.roomChoices?.yunho || [],
-        wooyoung: targetScene.roomChoices?.wooyoung || [],
-        seonghwa: targetScene.roomChoices?.seonghwa || []
-      };
-      syncChoicesForCurrentRoom();
-    } else {
-      playScene(sceneKey);
-    }
-  }
-
-  function openDebugMenu() {
-    debugSceneList.innerHTML = "";
-    Object.keys(story).forEach((key) => {
-      const scene = story[key];
-      const firstText = scene.lines?.find((l) => l.text)?.text || "(선택지/분기 노드)";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "debug-scene-btn";
-      btn.innerText = `${key} — ${formatUserText(firstText).slice(0, 24)}`;
-      btn.onclick = () => jumpToScene(key);
-      debugSceneList.appendChild(btn);
-    });
-    debugModal.classList.add("open");
-  }
-
-  debugTrigger.addEventListener("click", openDebugMenu);
-  debugCloseBtn.addEventListener("click", () => debugModal.classList.remove("open"));
-  debugModal.addEventListener("click", (e) => {
-    if (e.target === debugModal) debugModal.classList.remove("open");
-  });
-
+  
   // ================= 아이폰 홈 화면 & 기본 앱 로직 =================
   (function renderPhotoPetals() {
     const container = document.getElementById("photosIconPetals");
